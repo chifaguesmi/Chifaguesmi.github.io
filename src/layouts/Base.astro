@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/content';
+import Sparkle from '../components/Sparkle.astro';
+
+interface Props { title?: string; description?: string; path?: string; home?: boolean }
+const { title = site.title, description = site.description, path = '/', home = false } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const og = new URL('/img/og.jpg', site.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  jobTitle: 'Software engineering master’s student, AI engineer in training',
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institut Supérieur d’Informatique et de Mathématiques de Monastir (ISIMM)' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Monastir', addressCountry: 'TN' },
+  sameAs: [site.links.linkedin, site.links.github].filter(Boolean),
+};
+const navPrefix = home ? '' : '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fbf6f5" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="/" aria-label="Chifaa Guesmi, home"><Sparkle class="is-violet" /> Chifaa Guesmi</a>
+        <button class="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <nav aria-label="Main">
+          <div class="nav-links" id="nav-links">
+            {nav.map((n) => <a href={`${navPrefix}${n.href}`}>{n.label}</a>)}
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Designed and built by Chifaa Guesmi, Monastir, {new Date().getFullYear()}. Made with Astro, TypeScript and a lot of pink.</p>
+      </div>
+    </footer>
+
+    <div class="cursor cursor-ring" aria-hidden="true"><span>View</span></div>
+    <div class="cursor cursor-dot" aria-hidden="true"></div>
+    <canvas class="spark-canvas" aria-hidden="true"></canvas>
+
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

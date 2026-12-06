@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sparkle from '../../components/Sparkle.astro';
+import Icon from '../../components/Icons.astro';
+import { projects, site } from '../../data/content';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { project: p, next: projects[(i + 1) % projects.length] } }));
+}
+const { project: p, next } = Astro.props;
+---
+<Base title={`${p.title} — ${site.name}`} description={p.summary} path={`/projects/${p.slug}/`}>
+  <article class="case wrap" aria-labelledby="case-h">
+    <a class="case-back" href="/#work"><Icon name="back" /> All work</a>
+    <header class={`case-hero tone-${p.tone}`}>
+      <Sparkle class="glyph" />
+      <p class="kicker">{p.kicker}</p>
+      <h1 id="case-h">{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      <div class="case-meta">
+        <span class="chip">{p.period}</span>
+        {p.recognition && <span class="chip is-pink">{p.recognition}</span>}
+      </div>
+    </header>
+
+    <div class="case-body">
+      <aside class="case-side">
+        <div><h2>My role</h2><p>{p.role}</p></div>
+        <div><h2>Built with</h2><ul class="hero-meta" style="margin:0">{p.tech.map((t) => <li class="chip">{t}</li>)}</ul></div>
+        <div>
+          <h2>Links</h2>
+          <div style="display:grid;gap:.6rem;justify-items:start">
+            {p.links.map((l) => <a class="btn is-ghost" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} <Icon name="arrow" /></a>)}
+          </div>
+        </div>
+      </aside>
+      <div>
+        <section><h2>What it is</h2>{p.what.map((t) => <p>{t}</p>)}</section>
+        <section><h2>What I did</h2><ul>{p.contribution.map((t) => <li style="margin-bottom:.7rem;display:flex;gap:.6rem"><Sparkle class="is-violet" /><span>{t}</span></li>)}</ul></section>
+      </div>
+    </div>
+
+    {p.photos && (
+      <section class="case-moments" aria-label="Moments">
+        <ul class="event-photos" data-n={p.photos.length} style={`--n:${p.photos.length}`}>
+          {p.photos.map((ph) => (
+            <li style={ph.ratio ? `--ar:${ph.ratio}` : ''}><img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" style={`object-position:${ph.pos ?? '50% 50%'}`} /></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav class="case-more" aria-label="More projects">
+      <a class="btn is-ghost" href="/#work"><Icon name="back" /> Back to work</a>
+      <a class="btn" href={`/projects/${next.slug}/`}>Next: {next.title} <Icon name="arrow" /></a>
+    </nav>
+  </article>
+</Base>
