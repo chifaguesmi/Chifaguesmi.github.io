@@ -26,14 +26,14 @@ void main(){
   float z = max(head, torso);
   // head rolls around the neck
   vec2 piv = vec2(490., 560.);
-  float ang = -look.x * .06 * head + look.y * .012 * head;
+  float ang = -look.x * .1 * head + look.y * .012 * head;
   float c = cos(ang), s = sin(ang);
   vec2 r = P - piv;
   vec2 Q = piv + vec2(c * r.x - s * r.y, s * r.x + c * r.y);
   // depth parallax (px in a 1000px frame)
-  Q -= vec2(look.x * 30., look.y * 20.) * z;
+  Q -= vec2(look.x * 46., look.y * 28.) * z;
   // irises glide toward the cursor
-  vec2 g = vec2(look.x * 4.2, look.y * 3.0);
+  vec2 g = vec2(look.x * 5.0, look.y * 3.6);
   Q -= g * smoothstep(21., 7., length(Q - vec2(472., 265.)));
   Q -= g * smoothstep(21., 7., length(Q - vec2(583., 289.)));
   vec4 col = texture2D(t, Q / 1000.);

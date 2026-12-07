@@ -14,12 +14,14 @@ import { site, hero, projects, experience, education, journey, skills, certifica
           <span class="line" aria-hidden="true"><span>Guesmi</span></span>
         </h1>
         <p class="hero-lead">{hero.lead}</p>
-        <p class="hero-body">{hero.body}</p>
         <div class="hero-cta">
           <a class="btn" href="#work">Explore my work <Icon name="arrow" /></a>
           <a class="btn is-ghost" href={site.cv} download>Download my CV <Icon name="download" /></a>
           <a class="btn is-soft" href="#connect">Connect with me</a>
         </div>
+        </div>
+      <div class="hero-side">
+        <p class="hero-body">{hero.body}</p>
         <ul class="hero-meta" aria-label="Areas of interest">
           {hero.interests.map((i) => <li class="chip is-pink">{i}</li>)}
         </ul>
@@ -30,18 +32,14 @@ import { site, hero, projects, experience, education, journey, skills, certifica
           {site.links.instagram && <a href={site.links.instagram} aria-label="Chifaa on Instagram" target="_blank" rel="noopener noreferrer"><Icon name="instagram" /></a>}
         </div>
       </div>
-
-      <div class="hero-stage">
-        <Sparkle class="float f1 is-violet" twinkle />
-        <Sparkle class="float f2" twinkle />
-        <Sparkle class="float f3 is-mint" twinkle />
-        <div class="arch">
-          <div class="avatar" role="img" aria-label="Illustrated portrait of Chifaa wearing pink headphones with a bow, typing on a rose-gold laptop. Her head and eyes follow your cursor.">
-            <img class="avatar-fallback" src="/img/avatar-cut.webp" alt="" width="1000" height="1000" fetchpriority="high" decoding="async" draggable="false" />
-            <canvas class="avatar-gl" aria-hidden="true"></canvas>
-            <div class="avatar-hit" data-cursor="avatar"></div>
-          </div>
-        </div>
+    </div>
+    <div class="hero-stage">
+      <Sparkle class="float f1 is-violet" twinkle />
+      <Sparkle class="float f2" twinkle />
+      <div class="avatar" role="img" aria-label="Illustrated portrait of Chifaa wearing pink headphones with a bow, typing on a rose-gold laptop. Her head and eyes follow your cursor.">
+        <img class="avatar-fallback" src="/img/avatar-cut.webp" alt="" width="1000" height="1000" fetchpriority="high" decoding="async" draggable="false" />
+        <canvas class="avatar-gl" aria-hidden="true"></canvas>
+        <div class="avatar-hit" data-cursor="avatar"></div>
       </div>
     </div>
   </section>
