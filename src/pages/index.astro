@@ -76,40 +76,39 @@ import { site, hero, projects, experience, education, journey, skills, certifica
         <h2 id="journey-h" data-clip>My <em>journey</em></h2>
       </div>
       <div class="journey-grid">
-        <ol class="timeline" aria-label="Timeline of milestones">
-          {journey.map((j) => (
-            <li class="tl-item">
-              <span class="tl-when">{j.when}</span>
-              <h3>{j.title}</h3>
-              <p>{j.text}</p>
-            </li>
+        <div>
+          <h3><Sparkle /> Education</h3>
+          {education.map((x) => (
+            <div class="entry">
+              <h4>{x.degree}</h4>
+              <p class="org">{x.school}</p>
+              <p class="per">{x.period}</p>
+              <p>{x.text}</p>
+            </div>
           ))}
-        </ol>
-        <div class="stack">
-          <div>
-            <h3><Sparkle /> Education</h3>
-            {education.map((x) => (
-              <div class="entry">
-                <h4>{x.degree}</h4>
-                <p class="org">{x.school}</p>
-                <p class="per">{x.period}</p>
-                <p>{x.text}</p>
-              </div>
-            ))}
-          </div>
-          <div>
-            <h3><Sparkle /> Experience</h3>
-            {experience.map((x) => (
-              <div class="entry">
-                <h4>{x.role}</h4>
-                <p class="org">{x.org}</p>
-                <p class="per">{x.place} · {x.period}</p>
-                <p>{x.text}</p>
-              </div>
-            ))}
-          </div>
+        </div>
+        <div>
+          <h3><Sparkle /> Work experience</h3>
+          {experience.map((x) => (
+            <div class="entry">
+              <h4>{x.role}</h4>
+              <p class="org">{x.org}</p>
+              <p class="per">{x.place} · {x.period}</p>
+              <p>{x.text}</p>
+            </div>
+          ))}
         </div>
       </div>
+      <h3 class="tl-title"><Sparkle /> Milestones</h3>
+      <ol class="timeline" aria-label="Timeline of milestones">
+        {journey.map((j) => (
+          <li class="tl-item">
+            <span class="tl-when">{j.when}</span>
+            <h3>{j.title}</h3>
+            <p>{j.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 

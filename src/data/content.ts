@@ -155,13 +155,6 @@ export const experience = [
     text: 'Final-year project: a hybrid AI medical recommendation system and a RAG-based medical assistant for NavinMed.',
   },
   {
-    role: 'Vice Chairwoman',
-    org: 'IEEE Women in Engineering (WIE), ISIMM Student Branch',
-    place: 'Monastir, Tunisia',
-    period: 'Student branch',
-    text: 'Organised technical bootcamps and soft-skills workshops as Vice Chairwoman of the IEEE WIE ISIMM Student Branch.',
-  },
-  {
     role: 'Web development intern',
     org: 'SWConsulting',
     place: 'Monastir, Tunisia',
@@ -207,16 +200,13 @@ export const education = [
 
 /** Timeline of milestones (chronological, newest first). */
 export const journey = [
-  { when: 'Sep 2026', title: 'Best Ambassador Award', text: 'IEEE WIE International Leadership Summit Tunisia 2026, Tunis.', tag: 'Award' },
-  { when: 'Sep 2026', title: 'Master’s begins', text: 'Software engineering at ISIMM.', tag: 'Study' },
+  { when: '6 Sep 2026', title: 'Best Ambassador Award and Best Poster Award', text: 'IEEE WIE International Leadership Summit Tunisia 2026, Tunis.', tag: 'Award' },
   { when: 'Jul 2026', title: 'IEEE Young Professional', text: 'Became a member of IEEE Young Professionals.', tag: 'Community' },
-  { when: 'Feb – Jun 2026', title: 'NavinMed, Highest Honors', text: 'Final-year project as AI intern at NavinSpire IA.', tag: 'Build' },
-  { when: 'Oct 2025', title: 'WieAct 4.0, 3rd prize', text: 'HarvestHer and WIE Empower, technical challenge, Hammamet.', tag: 'Award' },
-  { when: 'Jun – Jul 2025', title: 'TalkSpot at SWConsulting', text: 'Full-stack internal communication platform.', tag: 'Build' },
+  { when: 'Oct 2025', title: 'WieAct 4.0, 3rd prize', text: 'Technical challenge, national IEEE congress, Hammamet.', tag: 'Award' },
+  { when: 'Feb – Dec 2025', title: 'Vice Chairwoman, IEEE WIE ISIMM Student Branch', text: 'Organised technical bootcamps and soft-skills workshops.', tag: 'Community' },
   { when: 'Apr 2025', title: 'Decorations Manager, SDC 3.0', text: 'Designed the visual world of the Sight Day Congress.', tag: 'Community' },
-  { when: 'Sep 2023', title: 'Computer science at ISIMM', text: 'The start of the engineering road.', tag: 'Study' },
-  { when: '2022 – 2024', title: 'Young Researcher, PAR', text: 'Climate awareness research with UNICEF and RET.', tag: 'Community' },
-];
+  { when: 'Sep 2022 – Dec 2024', title: 'Young Researcher, PAR', text: 'Climate awareness research with UNICEF and RET.', tag: 'Community' },
+]
 
 export const skills = [
   { group: 'Programming languages', items: ['Python', 'C++', 'JavaScript', 'TypeScript', 'Java', 'SQL'] },
@@ -258,7 +248,8 @@ export const certificates = [
 ];
 
 export const awards = [
-  { when: '6 Sep 2026', title: 'Best Ambassador', where: 'IEEE WIE International Leadership Summit Tunisia 2026' },
+  { when: '6 Sep 2026', title: 'Best Ambassador Award', where: 'IEEE WIE International Leadership Summit Tunisia 2026' },
+  { when: '6 Sep 2026', title: 'Best Poster Award', where: 'IEEE WIE International Leadership Summit Tunisia 2026' },
   { when: '12 Oct 2025', title: '3rd place, technical challenge', where: 'WieAct 4.0, national IEEE congress, Hammamet' },
   { when: '2026', title: 'Highest Honors', where: 'NavinMed final-year project' },
 ];
