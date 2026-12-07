@@ -90,4 +90,15 @@ export function initPage({ reduced, fine }: { reduced: boolean; fine: boolean })
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });
+
+  // Project cards: gentle tilt
+  document.querySelectorAll<HTMLElement>('.pcard').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = ((e as PointerEvent).clientX - r.left) / r.width - 0.5;
+      const y = ((e as PointerEvent).clientY - r.top) / r.height - 0.5;
+      el.style.transform = `perspective(900px) rotateX(${(-y * 2.6).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateY(-4px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
 }

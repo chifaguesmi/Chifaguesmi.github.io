@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import Icon from '../components/Icons.astro';
-import { site, hero, experience, education, journey, skills, certificates, awards, events, par } from '../data/content';
+import { site, hero, projects, experience, education, journey, skills, certificates, awards, events, par } from '../data/content';
 ---
 <Base home path="/">
   <!-- HERO -->
@@ -16,7 +16,7 @@ import { site, hero, experience, education, journey, skills, certificates, award
         <p class="hero-lead">{hero.lead}</p>
         <p class="hero-body">{hero.body}</p>
         <div class="hero-cta">
-          <a class="btn" href="#journey">See my journey <Icon name="arrow" /></a>
+          <a class="btn" href="#work">Explore my work <Icon name="arrow" /></a>
           <a class="btn is-ghost" href={site.cv} download>Download my CV <Icon name="download" /></a>
           <a class="btn is-soft" href="#connect">Connect with me</a>
         </div>
@@ -42,6 +42,36 @@ import { site, hero, experience, education, journey, skills, certificates, award
             <div class="avatar-hit" data-cursor="avatar"></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <Sparkle twinkle />
+        <div>
+          <h2 id="work-h" data-clip>Selected <em>work</em></h2>
+          <p class="sec-sub">Four projects where AI, web and real users meet. Open one for the full case study.</p>
+        </div>
+      </div>
+      <div class="work-grid">
+        {projects.map((p) => (
+          <a class={`pcard tone-${p.tone}`} href={`/projects/${p.slug}/`} data-cursor="view" data-cursor-label="Open" data-reveal>
+            <Sparkle class="glyph" />
+            <div>
+              {p.recognition && <span class="badge"><Sparkle class="is-violet" /> {p.recognition}</span>}
+              <h3>{p.title}</h3>
+              <p class="kicker">{p.kicker} · {p.period}</p>
+              <p class="sum">{p.summary}</p>
+            </div>
+            <div class="foot">
+              <ul class="tags">{p.tech.slice(0, 4).map((t) => <li class="chip">{t}</li>)}</ul>
+              <span class="open">Case study <i><Icon name="arrow" /></i></span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>

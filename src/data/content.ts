@@ -22,6 +22,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: '#work', label: 'Work' },
   { href: '#journey', label: 'Journey' },
   { href: '#proof', label: 'Certificates' },
   { href: '#community', label: 'Community' },
@@ -33,6 +34,117 @@ export const hero = {
   body: 'Master’s student in software engineering at ISIMM. I design and ship applied AI — from a clinical assistant for doctors and dentists to a safety system for women farmers — and I lead the IEEE Women in Engineering branch that keeps doors open for the next engineers.',
   interests: ['Applied AI', 'RAG & assistants', 'Full-stack web', 'IoT for good'],
 };
+
+export type Project = {
+  slug: string;
+  title: string;
+  kicker: string;
+  period: string;
+  summary: string;
+  recognition?: string;
+  role: string;
+  what: string[];
+  contribution: string[];
+  tech: string[];
+  links: { label: string; href: string }[];
+  photos?: Photo[];
+  tone: 'violet' | 'pink' | 'mint' | 'lilac';
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'navinmed',
+    title: 'NavinMed',
+    kicker: 'AI platform for doctors and dentists',
+    period: 'Feb – Jun 2026',
+    summary:
+      'A web and mobile medical platform with AI modules that help doctors and dentists in daily practice, from prescription support to patient information retrieval.',
+    recognition: 'Highest Honors 2026',
+    role: 'AI intern, NavinSpire IA (remote, Paris) — final-year studies project',
+    what: [
+      'NavinMed is a web and mobile medical platform with AI modules designed to assist doctors and dentists in their practice.',
+      'The goal of my part: help physicians make prescription decisions with context-aware recommendations, and give them quick, reliable access to guidance and patient information.',
+    ],
+    contribution: [
+      'Designed and developed a medical recommendation system based on a hybrid AI architecture, to support physicians’ prescription decisions.',
+      'Developed an AI medical assistant using GPT-4o Mini, RAG and Gemini embeddings for context-aware medical guidance and patient information retrieval.',
+    ],
+    tech: ['GPT-4o Mini', 'RAG', 'Gemini embeddings', 'Hybrid AI architecture'],
+    links: [{ label: 'Project page', href: 'https://lnkd.in/p/ejUuiwQd' }],
+    tone: 'violet',
+  },
+  {
+    slug: 'harvesther',
+    title: 'HarvestHer',
+    kicker: 'IoT and AI safety for women farmers',
+    period: 'Sep – Oct 2025',
+    summary:
+      'An integrated IoT and AI system designed to improve the safety, well-being and empowerment of women farmers.',
+    recognition: '3rd prize, technical challenge, WieAct 4.0',
+    role: 'Team of three, WieAct 4.0 national IEEE congress (Hammamet)',
+    what: [
+      'HarvestHer is an integrated IoT and AI system designed to improve the safety, well-being and empowerment of women farmers.',
+      'It is the hardware-and-intelligence half of our WieAct 4.0 entry. The platform half is WIE Empower.',
+    ],
+    contribution: [
+      'Presented the technical solution as part of a team of three at the WIE Act national IEEE congress.',
+      'Won 3rd prize in the technical challenge.',
+    ],
+    tech: ['IoT', 'AI'],
+    links: [{ label: 'Project page', href: 'https://lnkd.in/p/e4r2UWAs' }],
+    photos: [
+      { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', w: 1000, h: 481 },
+      { src: '/img/events/wieact-certificate.webp', alt: 'Close-up of the WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', w: 750, h: 1000 },
+    ],
+    tone: 'mint',
+  },
+  {
+    slug: 'wie-empower',
+    title: 'WIE Empower',
+    kicker: 'Web platform for women in agriculture',
+    period: 'Sep – Oct 2025',
+    summary:
+      'A web platform supporting women working in agriculture, with an AI system that detects field risks and alerts administrators through GPS tracking.',
+    recognition: '3rd prize, technical challenge, WieAct 4.0',
+    role: 'Team of three, WieAct 4.0 national IEEE congress (Hammamet)',
+    what: [
+      'WIE Empower is a web platform designed to support women working in agriculture.',
+      'It integrates an AI system that detects potential risks in the field and notifies administrators via GPS tracking through electronic bracelets.',
+      'The platform also includes an online shop where users can order agricultural tools and equipment, promoting safety.',
+    ],
+    contribution: [
+      'Built as the web platform half of the HarvestHer solution we presented at WieAct 4.0.',
+      'Source code is public on GitHub.',
+    ],
+    tech: ['Web platform', 'AI risk detection', 'GPS tracking', 'E-commerce'],
+    links: [{ label: 'GitHub repository', href: 'https://github.com/chifaguesmi/WIE-Act-4.0' }],
+    photos: [
+      { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', w: 1000, h: 481 },
+      { src: '/img/events/wieact-certificate.webp', alt: 'Close-up of the WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', w: 750, h: 1000 },
+    ],
+    tone: 'pink',
+  },
+  {
+    slug: 'talkspot',
+    title: 'TalkSpot',
+    kicker: 'Internal communication platform',
+    period: 'Jun – Jul 2025',
+    summary:
+      'A responsive, scalable full-stack platform that centralises employee data and improves internal communication.',
+    role: 'Web development intern, SWConsulting (Monastir)',
+    what: [
+      'TalkSpot is an internal communication platform built to enhance team collaboration, information sharing and employee engagement.',
+      'It centralises employee data so teams can find each other and stay informed in one place.',
+    ],
+    contribution: [
+      'Built the full-stack platform: responsive front end and server side.',
+      'Shipped it as a scalable internal tool during a two-month internship.',
+    ],
+    tech: ['React.js', 'Node.js'],
+    links: [{ label: 'GitHub repository', href: 'https://github.com/chifaguesmi/TalkSpot' }],
+    tone: 'lilac',
+  },
+];
 
 export const experience = [
   {
