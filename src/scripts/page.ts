@@ -47,6 +47,37 @@ export function initPage({ reduced, fine }: { reduced: boolean; fine: boolean })
     secs.forEach((s) => io.observe(s));
   }
 
+  // Contact form: sends through FormSubmit (free, no backend) straight to the inbox.
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  const status = document.querySelector<HTMLElement>('#cf-status');
+  if (form && status) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'form-status';
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+      if (btn) btn.disabled = true;
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send failed');
+        form.reset();
+        status.classList.add('ok');
+        status.textContent = 'Thank you, your message is on its way.';
+      } catch {
+        status.classList.add('err');
+        status.innerHTML = 'Could not send it. Please write to me at <a href="mailto:chifaguesmi9@gmail.com">chifaguesmi9@gmail.com</a>.';
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  }
+
   if (!fine || reduced) return;
 
   // Magnetic buttons (subtle, max 7px)
@@ -56,17 +87,6 @@ export function initPage({ reduced, fine }: { reduced: boolean; fine: boolean })
       const dx = ((e as PointerEvent).clientX - (r.left + r.width / 2)) / r.width;
       const dy = ((e as PointerEvent).clientY - (r.top + r.height / 2)) / r.height;
       el.style.transform = `translate(${dx * 12}px, ${dy * 9}px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
-  });
-
-  // Project cards: gentle tilt
-  document.querySelectorAll<HTMLElement>('.pcard').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const x = ((e as PointerEvent).clientX - r.left) / r.width - 0.5;
-      const y = ((e as PointerEvent).clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(900px) rotateX(${(-y * 2.6).toFixed(2)}deg) rotateY(${(x * 3.2).toFixed(2)}deg) translateY(-4px)`;
     });
     el.addEventListener('pointerleave', () => { el.style.transform = ''; });
   });

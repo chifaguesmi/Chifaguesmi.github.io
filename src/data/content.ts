@@ -22,147 +22,17 @@ export const site = {
 };
 
 export const nav = [
-  { href: '#about', label: 'About' },
-  { href: '#work', label: 'Work' },
   { href: '#journey', label: 'Journey' },
   { href: '#proof', label: 'Certificates' },
   { href: '#community', label: 'Community' },
-  { href: '#sidequests', label: 'Side quests' },
   { href: '#connect', label: 'Connect' },
 ];
 
 export const hero = {
-  lead: 'Software engineer, learning to build AI that earns people’s trust.',
+  lead: 'Software engineering master’s student, and a future AI & software engineer.',
   body: 'Master’s student in software engineering at ISIMM. I design and ship applied AI — from a clinical assistant for doctors and dentists to a safety system for women farmers — and I lead the IEEE Women in Engineering branch that keeps doors open for the next engineers.',
   interests: ['Applied AI', 'RAG & assistants', 'Full-stack web', 'IoT for good'],
 };
-
-export const about = {
-  title: 'Where I come from, where I’m going',
-  paragraphs: [
-    'I grew up in Jendouba and finished high school with a mathematics baccalaureate and honours. Then I moved to Monastir, to ISIMM, where computer science stopped being a subject and became a way to make things.',
-    'My first big question was simple: what does software look like when it has a real person on the other end? That question carried me through a medical platform used to support prescription decisions, an IoT and AI system built for women farmers, and a company-wide communication tool.',
-    'Outside the code, I serve as Vice Chairwoman of IEEE Women in Engineering at ISIMM. We organise technical bootcamps and soft-skills workshops, because talent is everywhere and opportunity is not. That is the part I am proudest of.',
-    'Next: become an advanced AI engineer, lead technical teams, and one day found my own company.',
-  ],
-  facts: [
-    { k: 'Based in', v: 'Monastir, Tunisia' },
-    { k: 'Studying', v: 'Master’s in Software Engineering, ISIMM' },
-    { k: 'Languages', v: 'Arabic (native), French C1, English B2, Spanish B1' },
-    { k: 'Open to', v: 'Full-time roles, research and international study' },
-  ],
-};
-
-export type Project = {
-  slug: string;
-  title: string;
-  kicker: string;
-  period: string;
-  summary: string;
-  recognition?: string;
-  role: string;
-  what: string[];
-  contribution: string[];
-  tech: string[];
-  links: { label: string; href: string }[];
-  photos?: Photo[];
-  tone: 'violet' | 'pink' | 'mint' | 'lilac';
-};
-
-export const projects: Project[] = [
-  {
-    slug: 'navinmed',
-    title: 'NavinMed',
-    kicker: 'AI platform for doctors and dentists',
-    period: 'Feb – Jun 2026',
-    summary:
-      'A web and mobile medical platform with AI modules that help doctors and dentists in daily practice, from prescription support to patient information retrieval.',
-    recognition: 'Highest Honors 2026',
-    role: 'AI intern, NavinSpire IA (remote, Paris) — final-year studies project',
-    what: [
-      'NavinMed is a web and mobile medical platform with AI modules designed to assist doctors and dentists in their practice.',
-      'The goal of my part: help physicians make prescription decisions with context-aware recommendations, and give them quick, reliable access to guidance and patient information.',
-    ],
-    contribution: [
-      'Designed and developed a medical recommendation system based on a hybrid AI architecture, to support physicians’ prescription decisions.',
-      'Developed an AI medical assistant using GPT-4o Mini, RAG and Gemini embeddings for context-aware medical guidance and patient information retrieval.',
-    ],
-    tech: ['GPT-4o Mini', 'RAG', 'Gemini embeddings', 'Hybrid AI architecture'],
-    links: [{ label: 'Project page', href: 'https://lnkd.in/p/ejUuiwQd' }],
-    tone: 'violet',
-  },
-  {
-    slug: 'harvesther',
-    title: 'HarvestHer',
-    kicker: 'IoT and AI safety for women farmers',
-    period: 'Sep – Oct 2025',
-    summary:
-      'An integrated IoT and AI system designed to improve the safety, well-being and empowerment of women farmers.',
-    recognition: '3rd prize, technical challenge, WieAct 4.0',
-    role: 'Team of three, WieAct 4.0 national IEEE congress (Hammamet)',
-    what: [
-      'HarvestHer is an integrated IoT and AI system designed to improve the safety, well-being and empowerment of women farmers.',
-      'It is the hardware-and-intelligence half of our WieAct 4.0 entry. The platform half is WIE Empower.',
-    ],
-    contribution: [
-      'Presented the technical solution as part of a team of three at the WIE Act national IEEE congress.',
-      'Won 3rd prize in the technical challenge.',
-    ],
-    tech: ['IoT', 'AI'],
-    links: [{ label: 'Project page', href: 'https://lnkd.in/p/e4r2UWAs' }],
-    photos: [
-      { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', pos: '30% 40%', ratio: '4 / 3' },
-      { src: '/img/events/wieact-certificate.webp', alt: 'Close-up of the WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', pos: '50% 45%', ratio: '4 / 3' },
-    ],
-    tone: 'mint',
-  },
-  {
-    slug: 'wie-empower',
-    title: 'WIE Empower',
-    kicker: 'Web platform for women in agriculture',
-    period: 'Sep – Oct 2025',
-    summary:
-      'A web platform supporting women working in agriculture, with an AI system that detects field risks and alerts administrators through GPS tracking.',
-    recognition: '3rd prize, technical challenge, WieAct 4.0',
-    role: 'Team of three, WieAct 4.0 national IEEE congress (Hammamet)',
-    what: [
-      'WIE Empower is a web platform designed to support women working in agriculture.',
-      'It integrates an AI system that detects potential risks in the field and notifies administrators via GPS tracking through electronic bracelets.',
-      'The platform also includes an online shop where users can order agricultural tools and equipment, promoting safety.',
-    ],
-    contribution: [
-      'Built as the web platform half of the HarvestHer solution we presented at WieAct 4.0.',
-      'Source code is public on GitHub.',
-    ],
-    tech: ['Web platform', 'AI risk detection', 'GPS tracking', 'E-commerce'],
-    links: [{ label: 'GitHub repository', href: 'https://github.com/chifaguesmi/WIE-Act-4.0' }],
-    photos: [
-      { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', pos: '30% 40%', ratio: '4 / 3' },
-      { src: '/img/events/wieact-certificate.webp', alt: 'Close-up of the WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', pos: '50% 45%', ratio: '4 / 3' },
-    ],
-    tone: 'pink',
-  },
-  {
-    slug: 'talkspot',
-    title: 'TalkSpot',
-    kicker: 'Internal communication platform',
-    period: 'Jun – Jul 2025',
-    summary:
-      'A responsive, scalable full-stack platform that centralises employee data and improves internal communication.',
-    role: 'Web development intern, SWConsulting (Monastir)',
-    what: [
-      'TalkSpot is an internal communication platform built to enhance team collaboration, information sharing and employee engagement.',
-      'It centralises employee data so teams can find each other and stay informed in one place.',
-    ],
-    contribution: [
-      'Built the full-stack platform: responsive front end and server side.',
-      'Shipped it as a scalable internal tool during a two-month internship.',
-    ],
-    tech: ['React.js', 'Node.js'],
-    links: [{ label: 'GitHub repository', href: 'https://github.com/chifaguesmi/TalkSpot' }],
-    tone: 'lilac',
-  },
-];
 
 export const experience = [
   {
@@ -240,6 +110,7 @@ export const skills = [
   { group: 'AI & data', items: ['Python', 'PyTorch', 'scikit-learn', 'Pandas', 'NumPy', 'NLTK', 'DrBERT', 'Groq', 'GPT-4o Mini', 'Matplotlib', 'Seaborn'] },
   { group: 'Web & backend', items: ['TypeScript', 'JavaScript', 'React.js', 'Next.js', 'Node.js', 'FastAPI', 'Tailwind CSS', 'HTML', 'CSS'] },
   { group: 'Data & cloud', items: ['PostgreSQL', 'MongoDB', 'Supabase', 'SQL', 'AWS', 'Git', 'GitHub'] },
+  { group: 'Languages', items: ['Arabic (native)', 'French (C1)', 'English (B2)', 'Spanish (B1)'] },
   { group: 'Services & tools', items: ['Twilio', 'SMTP', 'RxNorm', 'OpenFDA', 'Tesseract', 'Jira', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'Eclipse', 'C++', 'Java'] },
 ];
 
@@ -289,7 +160,7 @@ export type Event = {
   drive?: string;
 };
 
-export type Photo = { src: string; alt: string; pos?: string; ratio?: string };
+export type Photo = { src: string; alt: string; w: number; h: number };
 
 export const events: Event[] = [
   {
@@ -299,10 +170,10 @@ export const events: Event[] = [
     role: 'National Ambassador · Best Ambassador Award',
     text: 'Presented a poster on the work and achievements of our student branch during our mandate, plus an individual scientific poster.',
     photos: [
-      { src: '/img/events/ils-ambassador.webp', alt: 'On stage at the IEEE WIE International Leadership Summit, five women pose together', pos: '55% 30%' },
-      { src: '/img/events/ils-poster.webp', alt: 'Visitors gathered around the IEEE WIE ISIMM poster while a presenter explains it', pos: '62% 40%' },
-      { src: '/img/events/ils-sag-stage.webp', alt: 'The IEEE WIE ISIMM affinity group on stage under a purple banner', pos: '50% 35%' },
-      { src: '/img/events/ils-clay.webp', alt: 'Participants sculpting clay at a creative workshop during the summit', pos: '35% 40%' },
+      { src: '/img/events/ils-ambassador.webp', alt: 'On stage at the IEEE WIE International Leadership Summit, five women pose together', w: 1000, h: 569 },
+      { src: '/img/events/ils-poster.webp', alt: 'Visitors gathered around the IEEE WIE ISIMM poster while a presenter explains it', w: 1000, h: 569 },
+      { src: '/img/events/ils-sag-stage.webp', alt: 'The IEEE WIE ISIMM affinity group on stage under a purple banner', w: 1000, h: 569 },
+      { src: '/img/events/ils-clay.webp', alt: 'Participants sculpting clay at a creative workshop during the summit', w: 1000, h: 569 },
     ],
     drive: 'https://drive.google.com/drive/folders/1A56-DZwK1uTAolMa8fQYFlhSvK4rk5wK',
   },
@@ -313,10 +184,10 @@ export const events: Event[] = [
     role: 'Competitor · 3rd prize, technical challenge',
     text: 'With a team of three, presented our technical solution for the challenges faced by women in agriculture.',
     photos: [
-      { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', pos: '30% 40%' },
-      { src: '/img/events/wieact-certificate.webp', alt: 'The WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', pos: '50% 45%' },
-      { src: '/img/events/wieact-booth.webp', alt: 'The IEEE WIE ISIMM booth at WieAct 4.0 with handmade WIE letters and sticky notes', pos: '45% 50%' },
-      { src: '/img/events/wieact-celebration.webp', alt: 'Participants dancing and laughing together at WieAct 4.0', pos: '55% 40%' },
+      { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', w: 1000, h: 481 },
+      { src: '/img/events/wieact-certificate.webp', alt: 'The WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', w: 750, h: 1000 },
+      { src: '/img/events/wieact-booth.webp', alt: 'The IEEE WIE ISIMM booth at WieAct 4.0 with handmade WIE letters and sticky notes', w: 1000, h: 481 },
+      { src: '/img/events/wieact-celebration.webp', alt: 'Participants dancing and laughing together at WieAct 4.0', w: 1000, h: 481 },
     ],
     drive: 'https://drive.google.com/drive/folders/1g67C-_N4BxGX63GngdHujvGUFCUk_zIP',
   },
@@ -327,15 +198,10 @@ export const events: Event[] = [
     role: 'Organising committee · Decorations Manager',
     text: 'Led the design and setup of the event’s visual environment, coordinating with the organising team to make it immersive and welcoming.',
     photos: [
-      { src: '/img/events/sdc-decoration-manager.webp', alt: 'Official Sight Day Congress SDC 3.0 announcement card presenting Chifaa as Decoration Manager', pos: '50% 50%', ratio: '1 / 1' },
+      { src: '/img/events/sdc-decoration-manager.webp', alt: 'Official Sight Day Congress SDC 3.0 announcement card presenting Chifaa as Decoration Manager', w: 800, h: 800 },
     ],
     drive: 'https://drive.google.com/drive/folders/1VH5AmbOFNwonUDKYmW3m8lg1JtMkAX9a',
   },
-];
-
-export const memberships = [
-  { title: 'IEEE Young Professional', note: 'Member since July 2026. IEEE member for two years, with two membership milestones.' },
-  { title: 'IEEE Women in Engineering', note: 'Member through the ISIMM Student Branch, taking part in its professional development, technical and community activities.' },
 ];
 
 export const par = {
@@ -343,24 +209,9 @@ export const par = {
   period: 'Sep 2022 – Dec 2024',
   text: 'PAR was set up by the Réseau Enfants de la Terre (RET) association and UNICEF to raise young people’s awareness of climate change across Tunisia. I took part as a young researcher.',
   photos: [
-    { src: '/img/par/par-3.webp', alt: 'The PAR team with a UNICEF representative, standing together on a lawn', w: 1600, h: 1200 },
-    { src: '/img/par/par-2.webp', alt: 'PAR young researchers in white polo shirts in front of a white arched building', w: 1600, h: 1200 },
-    { src: '/img/par/par-1.webp', alt: 'Large group photo of PAR participants on the lawn of a hotel', w: 1600, h: 1066 },
-    { src: '/img/par/par-4.webp', alt: 'Chifaa in her PAR polo shirt, arms crossed, smiling', w: 900, h: 900 },
+    { src: '/img/par/par-3.webp', alt: 'The PAR team with a UNICEF representative, standing together on a lawn', w: 1100, h: 825 },
+    { src: '/img/par/par-2.webp', alt: 'PAR young researchers in white polo shirts in front of a white arched building', w: 1100, h: 825 },
+    { src: '/img/par/par-1.webp', alt: 'Large group photo of PAR participants on the lawn of a hotel', w: 1100, h: 733 },
+    { src: '/img/par/par-4.webp', alt: 'Chifaa in her PAR polo shirt, arms crossed, smiling', w: 800, h: 800 },
   ],
 };
-
-export const sideQuests = [
-  {
-    title: 'Game tester',
-    text: 'On Upwork I test games and focus apps, hunting the small things that make an interface feel wrong. It trained my eye for UX.',
-  },
-  {
-    title: 'Set designer for a congress',
-    text: 'At SDC 3.0 I designed the room itself. Building an atmosphere out of decorations is a different kind of front end.',
-  },
-  {
-    title: 'Four languages',
-    text: 'Arabic at home, French at C1, English at B2, and Spanish at B1, which I am still growing into.',
-  },
-];

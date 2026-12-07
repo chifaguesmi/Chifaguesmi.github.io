@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import Icon from '../components/Icons.astro';
-import { site, hero, about, projects, experience, education, journey, skills, certificates, awards, events, memberships, par, sideQuests } from '../data/content';
+import { site, hero, experience, education, journey, skills, certificates, awards, events, par } from '../data/content';
 ---
 <Base home path="/">
   <!-- HERO -->
@@ -16,7 +16,7 @@ import { site, hero, about, projects, experience, education, journey, skills, ce
         <p class="hero-lead">{hero.lead}</p>
         <p class="hero-body">{hero.body}</p>
         <div class="hero-cta">
-          <a class="btn" href="#work">Explore my work <Icon name="arrow" /></a>
+          <a class="btn" href="#journey">See my journey <Icon name="arrow" /></a>
           <a class="btn is-ghost" href={site.cv} download>Download my CV <Icon name="download" /></a>
           <a class="btn is-soft" href="#connect">Connect with me</a>
         </div>
@@ -36,62 +36,12 @@ import { site, hero, about, projects, experience, education, journey, skills, ce
         <Sparkle class="float f2" twinkle />
         <Sparkle class="float f3 is-mint" twinkle />
         <div class="arch">
-          <div class="avatar" role="img" aria-label="Illustrated portrait of Chifaa wearing pink headphones with a bow, typing on a rose-gold laptop. Her head follows your cursor.">
-            <img class="avatar-body" src="/img/avatar.webp" alt="" width="1000" height="1000" fetchpriority="high" decoding="async" draggable="false" />
-            <img class="avatar-layer avatar-head" src="/img/avatar.webp" alt="" width="1000" height="1000" decoding="async" draggable="false" />
-            <img class="avatar-layer avatar-face" src="/img/avatar.webp" alt="" width="1000" height="1000" decoding="async" draggable="false" />
+          <div class="avatar" role="img" aria-label="Illustrated portrait of Chifaa wearing pink headphones with a bow, typing on a rose-gold laptop. Her head and eyes follow your cursor.">
+            <img class="avatar-fallback" src="/img/avatar-cut.webp" alt="" width="1000" height="1000" fetchpriority="high" decoding="async" draggable="false" />
+            <canvas class="avatar-gl" aria-hidden="true"></canvas>
             <div class="avatar-hit" data-cursor="avatar"></div>
           </div>
-          <div class="arch-tint" aria-hidden="true"></div>
         </div>
-        <p class="hero-note"><b>Hi, I’m Chifaa.</b> Move your cursor and say hello.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" aria-labelledby="about-h">
-    <div class="wrap about-grid">
-      <p class="about-quote" data-clip>Technology is better when <span>the people it serves are in the room.</span></p>
-      <div>
-        <div class="sec-head">
-          <Sparkle twinkle />
-          <h2 id="about-h">{about.title}</h2>
-        </div>
-        {about.paragraphs.map((p, i) => <p data-reveal style={`--d:${i * 0.06}s`}>{p}</p>)}
-        <dl class="facts">
-          {about.facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORK -->
-  <section id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <Sparkle twinkle />
-        <div>
-          <h2 id="work-h" data-clip>Selected <em>work</em></h2>
-          <p class="sec-sub">Four projects where AI, web and real users meet. Open one for the case study.</p>
-        </div>
-      </div>
-      <div class="work-grid">
-        {projects.map((p) => (
-          <a class={`pcard tone-${p.tone}`} href={`/projects/${p.slug}/`} data-cursor="view" data-cursor-label="Open" data-reveal>
-            <Sparkle class="glyph" />
-            <div>
-              {p.recognition && <span class="badge"><Sparkle class="is-violet" /> {p.recognition}</span>}
-              <h3>{p.title}</h3>
-              <p class="kicker">{p.kicker} · {p.period}</p>
-              <p class="sum">{p.summary}</p>
-            </div>
-            <div class="foot">
-              <ul class="tags">{p.tech.slice(0, 4).map((t) => <li class="chip">{t}</li>)}</ul>
-              <span class="open">Case study <i><Icon name="arrow" /></i></span>
-            </div>
-          </a>
-        ))}
       </div>
     </div>
   </section>
@@ -115,23 +65,23 @@ import { site, hero, about, projects, experience, education, journey, skills, ce
         </ol>
         <div class="stack">
           <div>
-            <h3><Sparkle /> Experience</h3>
-            {experience.map((x) => (
-              <div class="entry">
-                <h4>{x.role}</h4>
-                <p class="org">{x.org}</p>
-                <p class="per">{x.place} · {x.period}</p>
-                <p>{x.text}</p>
-              </div>
-            ))}
-          </div>
-          <div>
             <h3><Sparkle /> Education</h3>
             {education.map((x) => (
               <div class="entry">
                 <h4>{x.degree}</h4>
                 <p class="org">{x.school}</p>
                 <p class="per">{x.period}</p>
+                <p>{x.text}</p>
+              </div>
+            ))}
+          </div>
+          <div>
+            <h3><Sparkle /> Experience</h3>
+            {experience.map((x) => (
+              <div class="entry">
+                <h4>{x.role}</h4>
+                <p class="org">{x.org}</p>
+                <p class="per">{x.place} · {x.period}</p>
                 <p>{x.text}</p>
               </div>
             ))}
@@ -190,72 +140,40 @@ import { site, hero, about, projects, experience, education, journey, skills, ce
         <Sparkle twinkle />
         <div>
           <h2 id="community-h" data-clip>Community <em>&amp; stages</em></h2>
-          <p class="sec-sub">I lead the IEEE Women in Engineering branch at ISIMM, and I show up where women in tech meet, compete and build.</p>
+          <p class="sec-sub">The stages, rooms and teams that shaped me. Scroll each strip sideways to see every photo.</p>
         </div>
       </div>
       <div class="events">
         {events.map((e) => (
           <article class="event" data-reveal>
-            <div class="when">{e.when}<small>{e.place}</small></div>
-            <div>
+            <div class="event-text">
+              <p class="when">{e.when} · {e.place}</p>
               <h3>{e.title}</h3>
               <p class="role">{e.role}</p>
               <p>{e.text}</p>
             </div>
-            <ul class="event-photos" style={`--n:${Math.min(e.photos.length, 4)}`} data-n={e.photos.length} aria-label={`Photos: ${e.title}`}>
+            <ul class="strip" tabindex="0" aria-label={`Photos: ${e.title}`}>
               {e.photos.map((ph) => (
-                <li style={ph.ratio ? `--ar:${ph.ratio}` : ''}>
-                  <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" style={`object-position:${ph.pos ?? '50% 50%'}`} />
-                </li>
+                <li><img src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" /></li>
               ))}
             </ul>
           </article>
         ))}
       </div>
-      <div class="members">
-        {memberships.map((m) => <div class="member" data-reveal><h3>{m.title}</h3><p>{m.note}</p></div>)}
-      </div>
 
-      <div class="par">
-        <div class="par-head">
-          <div>
-            <p class="per">{par.period}</p>
-            <h3 data-clip>Young researcher for <em>climate</em></h3>
-          </div>
-          <div>
-            <p><b>{par.title}.</b> {par.text}</p>
-          </div>
+      <article class="event par" data-reveal>
+        <div class="event-text">
+          <p class="when">{par.period}</p>
+          <h3>Young researcher for <em>climate</em></h3>
+          <p class="role">{par.title}</p>
+          <p>{par.text}</p>
         </div>
-        <div class="par-gallery">
-          {par.photos.map((p) => (
-            <figure data-reveal data-cursor="avatar">
-              <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" />
-            </figure>
+        <ul class="strip" tabindex="0" aria-label="Photos: Participatory Action Research">
+          {[par.photos[3], par.photos[0], par.photos[1], par.photos[2]].map((p) => (
+            <li><img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" /></li>
           ))}
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIDE QUESTS -->
-  <section id="sidequests" aria-labelledby="quests-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <Sparkle twinkle />
-        <div>
-          <h2 id="quests-h" data-clip>Side <em>quests</em></h2>
-          <p class="sec-sub">What I do beyond writing code. It shapes how I build.</p>
-        </div>
-      </div>
-      <div class="quests">
-        {sideQuests.map((q) => (
-          <article class="quest" data-reveal>
-            <Sparkle />
-            <h3>{q.title}</h3>
-            <p>{q.text}</p>
-          </article>
-        ))}
-      </div>
+        </ul>
+      </article>
     </div>
   </section>
 
@@ -265,14 +183,35 @@ import { site, hero, about, projects, experience, education, journey, skills, ce
       <div class="connect-card">
         <Sparkle class="is-mint" twinkle />
         <h2 id="connect-h">Let’s build something <em>meaningful</em></h2>
-        <p>I’m open to full-time engineering roles, research collaborations and international study opportunities. If you work on AI that serves people, I’d love to hear from you.</p>
+        <p>Find me on LinkedIn or GitHub, download my CV, or write to me below. Your message lands straight in my inbox.</p>
         <div class="connect-actions">
           <a class="btn" href={site.links.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" /> LinkedIn</a>
           <a class="btn is-ghost" href={site.links.github} target="_blank" rel="noopener noreferrer"><Icon name="github" /> GitHub</a>
           {site.email && <a class="btn is-ghost" href={`mailto:${site.email}`}><Icon name="mail" /> Email me</a>}
-          {site.links.instagram && <a class="btn is-ghost" href={site.links.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" /> Instagram</a>}
           <a class="btn is-ghost" href={site.cv} download><Icon name="download" /> CV</a>
         </div>
+        <form class="contact" id="contact-form" action={`https://formsubmit.co/${site.email}`} method="POST" novalidate>
+          <div class="field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="120" />
+          </div>
+          <div class="field wide">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" name="message" rows="5" required maxlength="2000"></textarea>
+          </div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+          <input type="hidden" name="_subject" value="New message from your portfolio" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <div class="form-row">
+            <button class="btn" type="submit">Send message <Icon name="arrow" /></button>
+            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
