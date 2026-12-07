@@ -8,9 +8,9 @@ export const site = {
   name: 'Chifaa Guesmi',
   first: 'Chifaa',
   url: 'https://chifaguesmi.github.io',
-  title: 'Chifaa Guesmi — Software & AI engineer',
+  title: 'Chifaa Guesmi — Software engineering student, applied AI',
   description:
-    'Chifaa Guesmi is a software engineering master’s student in Monastir, Tunisia, building applied AI: a medical assistant for doctors, an IoT safety system for women farmers, and communities for women in tech.',
+    'Chifaa Guesmi is a software engineering master’s student in Monastir, Tunisia, building applied AI: a medical platform with AI modules for doctors and dentists, and an IoT and AI safety system for women farmers. Vice Chairwoman of the IEEE WIE ISIMM Student Branch.',
   cv: '/Chifaa_Guesmi_CV.pdf',
   // Public email shown in the hero and contact section. Leave empty to hide it.
   email: 'chifaguesmi9@gmail.com',
@@ -31,7 +31,7 @@ export const nav = [
 
 export const hero = {
   lead: 'Software engineering master’s student, and a future AI & software engineer.',
-  body: 'Master’s student in software engineering at ISIMM. I design and ship applied AI — from a clinical assistant for doctors and dentists to a safety system for women farmers — and I lead the IEEE Women in Engineering branch that keeps doors open for the next engineers.',
+  body: 'Master’s student in software engineering at ISIMM (Monastir). I build applied AI, from a medical recommendation system and assistant for doctors and dentists to an IoT and AI safety system for women farmers. Vice Chairwoman of the IEEE WIE ISIMM Student Branch.',
   interests: ['Applied AI', 'RAG & assistants', 'Full-stack web', 'IoT for good'],
 };
 
@@ -70,7 +70,7 @@ export const projects: Project[] = [
       'Developed an AI medical assistant using GPT-4o Mini, RAG and Gemini embeddings for context-aware medical guidance and patient information retrieval.',
     ],
     tech: ['GPT-4o Mini', 'RAG', 'Gemini embeddings', 'Hybrid AI architecture'],
-    links: [{ label: 'Project page', href: 'https://lnkd.in/p/ejUuiwQd' }],
+    links: [{ label: 'Read on LinkedIn', href: 'https://lnkd.in/p/ejUuiwQd' }],
     tone: 'violet',
   },
   {
@@ -84,14 +84,14 @@ export const projects: Project[] = [
     role: 'Team of three, WieAct 4.0 national IEEE congress (Hammamet)',
     what: [
       'HarvestHer is an integrated IoT and AI system designed to improve the safety, well-being and empowerment of women farmers.',
-      'It is the hardware-and-intelligence half of our WieAct 4.0 entry. The platform half is WIE Empower.',
+      'It comes from the WieAct 4.0 challenge, like WIE Empower, the web platform for women in agriculture.',
     ],
     contribution: [
       'Presented the technical solution as part of a team of three at the WIE Act national IEEE congress.',
       'Won 3rd prize in the technical challenge.',
     ],
     tech: ['IoT', 'AI'],
-    links: [{ label: 'Project page', href: 'https://lnkd.in/p/e4r2UWAs' }],
+    links: [{ label: 'Read on LinkedIn', href: 'https://lnkd.in/p/e4r2UWAs' }],
     photos: [
       { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', w: 1000, h: 481 },
       { src: '/img/events/wieact-certificate.webp', alt: 'Close-up of the WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', w: 750, h: 1000 },
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       'The platform also includes an online shop where users can order agricultural tools and equipment, promoting safety.',
     ],
     contribution: [
-      'Built as the web platform half of the HarvestHer solution we presented at WieAct 4.0.',
+      'Presented at WieAct 4.0 as part of a team of three and won 3rd prize in the technical challenge.',
       'Source code is public on GitHub.',
     ],
     tech: ['Web platform', 'AI risk detection', 'GPS tracking', 'E-commerce'],
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     ],
     contribution: [
       'Built the full-stack platform: responsive front end and server side.',
-      'Shipped it as a scalable internal tool during a two-month internship.',
+      'Built during a two-month internship at SWConsulting (Jun – Jul 2025).',
     ],
     tech: ['React.js', 'Node.js'],
     links: [{ label: 'GitHub repository', href: 'https://github.com/chifaguesmi/TalkSpot' }],
@@ -156,10 +156,10 @@ export const experience = [
   },
   {
     role: 'Vice Chairwoman',
-    org: 'IEEE Women in Engineering, ISIMM Student Branch',
+    org: 'IEEE Women in Engineering (WIE), ISIMM Student Branch',
     place: 'Monastir, Tunisia',
-    period: 'Current',
-    text: 'Organising technical bootcamps and soft-skills workshops for women in engineering.',
+    period: 'Student branch',
+    text: 'Organised technical bootcamps and soft-skills workshops as Vice Chairwoman of the IEEE WIE ISIMM Student Branch.',
   },
   {
     role: 'Web development intern',
@@ -180,7 +180,7 @@ export const experience = [
     org: 'Upwork',
     place: 'Remote',
     period: 'Current',
-    text: 'Tested the UI and UX of websites and apps, tested games and focus and organisation apps, and reported issues.',
+    text: 'Tests the UI and UX of websites and apps, plays and tests games, tests focus and organisation apps, and reports issues.',
   },
 ];
 
@@ -209,7 +209,7 @@ export const education = [
 export const journey = [
   { when: 'Sep 2026', title: 'Best Ambassador Award', text: 'IEEE WIE International Leadership Summit Tunisia 2026, Tunis.', tag: 'Award' },
   { when: 'Sep 2026', title: 'Master’s begins', text: 'Software engineering at ISIMM.', tag: 'Study' },
-  { when: 'Jul 2026', title: 'IEEE Young Professional', text: 'Joined the IEEE Young Professionals community.', tag: 'Community' },
+  { when: 'Jul 2026', title: 'IEEE Young Professional', text: 'Became a member of IEEE Young Professionals.', tag: 'Community' },
   { when: 'Feb – Jun 2026', title: 'NavinMed, Highest Honors', text: 'Final-year project as AI intern at NavinSpire IA.', tag: 'Build' },
   { when: 'Oct 2025', title: 'WieAct 4.0, 3rd prize', text: 'HarvestHer and WIE Empower, technical challenge, Hammamet.', tag: 'Award' },
   { when: 'Jun – Jul 2025', title: 'TalkSpot at SWConsulting', text: 'Full-stack internal communication platform.', tag: 'Build' },
@@ -219,12 +219,14 @@ export const journey = [
 ];
 
 export const skills = [
-  { group: 'AI & data', items: ['Python', 'PyTorch', 'scikit-learn', 'Pandas', 'NumPy', 'NLTK', 'DrBERT', 'Groq', 'GPT-4o Mini', 'Matplotlib', 'Seaborn'] },
-  { group: 'Web & backend', items: ['TypeScript', 'JavaScript', 'React.js', 'Next.js', 'Node.js', 'FastAPI', 'Tailwind CSS', 'HTML', 'CSS'] },
-  { group: 'Data & cloud', items: ['PostgreSQL', 'MongoDB', 'Supabase', 'SQL', 'AWS', 'Git', 'GitHub'] },
+  { group: 'Programming languages', items: ['Python', 'C++', 'JavaScript', 'TypeScript', 'Java', 'SQL'] },
+  { group: 'Frontend', items: ['React.js', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS'] },
+  { group: 'Backend & databases', items: ['FastAPI', 'Node.js', 'PostgreSQL', 'MongoDB', 'Supabase'] },
+  { group: 'Machine learning & data science', items: ['PyTorch', 'scikit-learn', 'Pandas', 'NumPy', 'NLTK', 'Matplotlib', 'Seaborn', 'DrBERT', 'Groq', 'GPT-4o Mini'] },
+  { group: 'Cloud, DevOps & services', items: ['AWS', 'Git', 'GitHub', 'Twilio', 'SMTP', 'RxNorm', 'OpenFDA', 'Tesseract'] },
+  { group: 'Tools', items: ['VS Code', 'IntelliJ IDEA', 'Eclipse', 'Android Studio', 'Jira'] },
   { group: 'Languages', items: ['Arabic (native)', 'French (C1)', 'English (B2)', 'Spanish (B1)'] },
-  { group: 'Services & tools', items: ['Twilio', 'SMTP', 'RxNorm', 'OpenFDA', 'Tesseract', 'Jira', 'VS Code', 'IntelliJ IDEA', 'Android Studio', 'Eclipse', 'C++', 'Java'] },
-];
+]
 
 export const certificates = [
   {
@@ -257,7 +259,7 @@ export const certificates = [
 
 export const awards = [
   { when: '6 Sep 2026', title: 'Best Ambassador', where: 'IEEE WIE International Leadership Summit Tunisia 2026' },
-  { when: '12 Oct 2025', title: '3rd place, technical challenge', where: 'WieAct 4.0, IEEE Tunisia Section' },
+  { when: '12 Oct 2025', title: '3rd place, technical challenge', where: 'WieAct 4.0, national IEEE congress, Hammamet' },
   { when: '2026', title: 'Highest Honors', where: 'NavinMed final-year project' },
 ];
 
@@ -280,7 +282,7 @@ export const events: Event[] = [
     when: '5 – 6 Sep 2026',
     place: 'Tunis',
     role: 'National Ambassador · Best Ambassador Award',
-    text: 'Presented a poster on the work and achievements of our student branch during our mandate, plus an individual scientific poster.',
+    text: 'Took part as a National Ambassador of IEEE WIE. Presented a poster on the work and achievements of the IEEE WIE student branch during our mandate, and an individual scientific poster.',
     photos: [
       { src: '/img/events/ils-ambassador.webp', alt: 'On stage at the IEEE WIE International Leadership Summit, five women pose together', w: 1000, h: 569 },
       { src: '/img/events/ils-poster.webp', alt: 'Visitors gathered around the IEEE WIE ISIMM poster while a presenter explains it', w: 1000, h: 569 },
@@ -294,7 +296,7 @@ export const events: Event[] = [
     when: '11 – 12 Oct 2025',
     place: 'Hammamet',
     role: 'Competitor · 3rd prize, technical challenge',
-    text: 'With a team of three, presented our technical solution for the challenges faced by women in agriculture.',
+    text: 'Attended the WIE Act national IEEE congress. As a team of three, presented our technical solution to the challenges faced by women in agriculture and won 3rd prize in the technical challenge.',
     photos: [
       { src: '/img/events/wieact-third-place.webp', alt: 'The third-place team on stage at WieAct 4.0 holding their certificate', w: 1000, h: 481 },
       { src: '/img/events/wieact-certificate.webp', alt: 'The WieAct 4.0 technical challenge third place certificate awarded to HarvestHer', w: 750, h: 1000 },
