@@ -53,6 +53,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'atelier-de-lecture',
+    title: 'Atelier de lecture',
+    kicker: 'Agentic GraphRAG for scientific literature',
+    period: 'Dec 2026 – ongoing',
+    summary:
+      'A self-hosted research assistant that answers questions over arXiv papers with verified citations, and compares four retrieval configurations from plain vector search to an agentic graph pipeline.',
+    role: 'Master’s project, ISIMM — design and development, in progress',
+    what: [
+      'Atelier de lecture is a research assistant for scientific literature. You ask a question, and it answers from a corpus of arXiv papers with citations you can check.',
+      'It combines hybrid retrieval (dense search and BM25, merged with rank fusion and a reranker), a knowledge graph of papers, authors and claims, and a multi-agent pipeline (planner, writer, verifier) built with LangGraph.',
+      'Four configurations can be compared on the same questions: vector RAG, hybrid RAG, graph RAG and agentic graph RAG. Models run on self-hosted open-source inference, with no third-party LLM API.',
+    ],
+    contribution: [
+      'Designed and built the full stack: FastAPI back end, React and TypeScript front end, Qdrant for vectors, Neo4j for the graph, Ollama for local models, all started with Docker Compose.',
+      'Added a verification step that checks each quoted passage against the source text before an answer is shown.',
+      'Covered by 58 automated tests and a GitHub Actions pipeline. The evaluation on an annotated question set is still to do.',
+    ],
+    tech: ['Python', 'FastAPI', 'LangGraph', 'Qdrant', 'Neo4j', 'Ollama', 'React', 'TypeScript', 'Docker'],
+    links: [{ label: 'GitHub repository', href: 'https://github.com/chifaguesmi/atelier-de-lecture' }],
+    tone: 'pink',
+  },
+  {
     slug: 'navinmed',
     title: 'NavinMed',
     kicker: 'AI platform for doctors and dentists',
